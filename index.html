@@ -16,7 +16,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:linear-gradient(135deg,#1a
 .screen.active{display:flex}
 @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 h1{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF6B9D,#4FACFE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;text-align:center}
-/* ===== START SCREEN ===== */
+/* START */
 .start-box{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:24px;border:2px solid rgba(255,255,255,.15);padding:40px 30px;width:100%;text-align:center;max-width:500px}
 .start-box h2{color:#fff;font-size:1.6rem;margin-bottom:10px}
 .start-box p{color:rgba(255,255,255,.7);font-size:1rem;margin-bottom:30px;line-height:1.6}
@@ -26,74 +26,87 @@ h1{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF
 .name-input::placeholder{color:rgba(255,255,255,.4)}
 .btn-start{width:100%;padding:18px;font-size:1.3rem;font-weight:700;border:none;border-radius:14px;background:linear-gradient(135deg,#FF6B9D,#FF8E53);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 25px rgba(255,107,157,.4)}
 .btn-start:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,107,157,.5)}
-/* ===== QUIZ SCREEN ===== */
+/* QUIZ HEADER */
 .quiz-header{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:600px;margin-bottom:15px}
 .quiz-num{background:linear-gradient(135deg,#7C3AED,#4FACFE);color:#fff;padding:8px 18px;border-radius:50px;font-weight:700;font-size:.95rem}
 .quiz-score{color:var(--gold);font-weight:700;font-size:1rem}
 .progress-bar{width:100%;max-width:600px;height:10px;background:rgba(255,255,255,.1);border-radius:10px;margin-bottom:25px;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,#FF6B9D,#FFD700,#4FACFE);border-radius:10px;transition:width .5s ease}
+/* QUESTION CARD */
 .question-card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:24px;border:2px solid rgba(255,255,255,.12);padding:28px 24px;width:100%;max-width:600px;animation:fadeIn .4s}
 .question-tag{display:inline-block;padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:700;margin-bottom:14px}
 .tag-info{background:rgba(124,58,237,.3);color:#a78bfa;border:1px solid rgba(124,58,237,.5)}
 .tag-make{background:rgba(16,185,129,.3);color:#6ee7b7;border:1px solid rgba(16,185,129,.5)}
-.question-text{color:#fff;font-size:1.25rem;font-weight:700;margin-bottom:18px;line-height:1.5}
-.gif-area{margin:12px 0 20px;display:flex;justify-content:center;align-items:center;min-height:120px}
-.gif-area img{max-width:100%;max-height:140px;border-radius:12px;border:2px solid rgba(255,255,255,.15)}
-.gif-placeholder{width:200px;height:120px;background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(79,172,254,.3));border-radius:12px;border:2px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.9rem;gap:6px}
+.question-text{color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:16px;line-height:1.6}
+.gif-area{margin:10px 0 18px;display:flex;justify-content:center;align-items:center;min-height:100px}
+.gif-placeholder{width:200px;height:100px;background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(79,172,254,.3));border-radius:12px;border:2px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.9rem;gap:6px}
 .gif-placeholder span{font-size:2rem}
-.choices{ display:flex;flex-direction:column;gap:12px }
-.choice-btn{width:100%;padding:16px 20px;border-radius:14px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;transition:all .25s;text-align:left;display:flex;align-items:center;gap:12px}
+/* HINT BUTTON */
+.hint-btn-area{margin-bottom:14px}
+.btn-hint{background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(255,183,0,.15));border:2px solid rgba(255,215,0,.4);color:#FFD700;padding:10px 22px;border-radius:50px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:6px}
+.btn-hint:hover{background:linear-gradient(135deg,rgba(255,215,0,.3),rgba(255,183,0,.25));transform:scale(1.05)}
+.btn-hint:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hint-box{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:12px 16px;margin-bottom:14px;color:#FFD700;font-size:.95rem;animation:fadeIn .3s;line-height:1.5}
+.hint-box.hidden{display:none}
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.choice-btn{width:100%;padding:16px 20px;border-radius:14px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer;transition:all .25s;text-align:left;display:flex;align-items:center;gap:12px}
 .choice-btn:hover:not(:disabled){border-color:var(--blue);background:rgba(79,172,254,.15);transform:translateX(4px)}
 .choice-btn.correct{border-color:var(--green) !important;background:rgba(16,185,129,.25) !important;color:#6ee7b7 !important}
 .choice-btn.wrong{border-color:#ef4444 !important;background:rgba(239,68,68,.2) !important;color:#fca5a5 !important;animation:shake .4s}
 .choice-btn:disabled{cursor:not-allowed;opacity:.7}
 .choice-letter{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.feedback-msg{padding:12px 18px;border-radius:12px;margin-top:14px;font-weight:700;font-size:1rem;text-align:center;animation:fadeIn .3s}
+/* FEEDBACK */
+.feedback-msg{padding:12px 18px;border-radius:12px;margin-bottom:12px;font-weight:700;font-size:1rem;text-align:center;animation:fadeIn .3s}
 .feedback-correct{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}
 .feedback-wrong{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
-.btn-next{margin-top:16px;width:100%;padding:14px;font-size:1.1rem;border:none;border-radius:12px;background:linear-gradient(135deg,#4FACFE,#7C3AED);color:#fff;cursor:pointer;font-weight:700;transition:transform .2s}
+.feedback-msg.hidden{display:none}
+/* NEXT BUTTON */
+.btn-next{width:100%;padding:15px;font-size:1.1rem;border:none;border-radius:12px;background:linear-gradient(135deg,#4FACFE,#7C3AED);color:#fff;cursor:pointer;font-weight:700;transition:transform .2s}
 .btn-next:hover{transform:translateY(-2px)}
-/* ===== RESULT SCREEN ===== */
+.btn-next.hidden{display:none}
+/* RESULT */
 .result-card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:28px;border:2px solid rgba(255,255,255,.15);padding:36px 28px;width:100%;max-width:560px;text-align:center;animation:fadeIn .6s}
 .result-emoji{font-size:5rem;margin-bottom:10px;display:block}
 .result-name{color:#fff;font-size:1.8rem;font-weight:900;margin-bottom:6px}
 .result-school{color:rgba(255,255,255,.5);font-size:.95rem;margin-bottom:28px}
 .score-big{font-size:4.5rem;font-weight:900;margin:10px 0;background:linear-gradient(90deg,#FFD700,#FF6B9D);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .score-label{color:rgba(255,255,255,.6);font-size:1.1rem;margin-bottom:6px}
-.score-detail{color:rgba(255,255,255,.75);font-size:1.2rem;margin-bottom:32px}
-.tier-badge{display:inline-block;padding:12px 32px;border-radius:50px;font-size:1.5rem;font-weight:900;margin-bottom:30px;animation:popIn .5s ease}
+.score-detail{color:rgba(255,255,255,.75);font-size:1.2rem;margin-bottom:10px}
+.hint-used{color:rgba(255,255,255,.45);font-size:.9rem;margin-bottom:22px}
+.tier-badge{display:inline-block;padding:12px 32px;border-radius:50px;font-size:1.5rem;font-weight:900;margin-bottom:28px;animation:popIn .5s ease}
 .tier-gold{background:linear-gradient(135deg,#FFD700,#FFA500);color:#7a4f00;box-shadow:0 0 40px rgba(255,215,0,.5)}
 .tier-silver{background:linear-gradient(135deg,#E8E8E8,#B0B0B0);color:#555;box-shadow:0 0 40px rgba(192,192,192,.4)}
 .tier-bronze{background:linear-gradient(135deg,#CD7F32,#8B4513);color:#fff;box-shadow:0 0 40px rgba(205,127,50,.4)}
 @keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-/* ===== CERTIFICATE ===== */
-.cert-wrapper{background:#fff;border-radius:24px;padding:40px 30px;max-width:520px;width:100%;position:relative;overflow:hidden;animation:fadeIn .5s}
+/* CERTIFICATE */
+.cert-wrapper{background:#fff;border-radius:24px;padding:38px 28px;max-width:520px;width:100%;position:relative;overflow:hidden;animation:fadeIn .5s}
 .cert-wrapper::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#FFD700,#FF6B9D,#4FACFE,#7C3AED,#FFD700);background-size:200% 100%;animation:gradientMove 3s linear infinite}
 @keyframes gradientMove{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.cert-stars{position:absolute;top:16px;right:20px;font-size:1.4rem}
 .cert-crown{font-size:2.8rem;display:block;margin-bottom:8px}
 .cert-title{font-size:1.6rem;font-weight:900;color:#333;text-align:center;margin-bottom:4px}
 .cert-subtitle{font-size:.85rem;color:#888;text-align:center;margin-bottom:24px;letter-spacing:4px}
 .cert-student{font-size:1.3rem;color:#222;font-weight:700;padding:8px 24px;border-bottom:3px solid #FFD700;display:inline-block;margin-bottom:20px}
-.cert-desc{color:#555;font-size:1rem;line-height:1.8;margin-bottom:20px;text-align:left}
+.cert-tier-display{font-size:2.2rem;font-weight:900;margin:16px 0}
+.cert-desc{color:#555;font-size:.95rem;line-height:1.8;margin-bottom:16px;text-align:left}
 .cert-desc li{list-style:none;padding:4px 0}
-.cert-tier-display{font-size:2.2rem;font-weight:900;margin:18px 0}
-.cert-date{font-size:.85rem;color:#999;margin-top:16px}
-.cert-stars{position:absolute;top:16px;right:20px;font-size:1.4rem}
+.cert-date{font-size:.85rem;color:#999;margin-top:14px}
 .cert-seal{position:absolute;bottom:20px;right:20px;font-size:2rem;opacity:.8}
 .tier-gold-text{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.5)}
 .tier-silver-text{color:#A0A0A0}
 .tier-bronze-text{color:#CD7F32}
 .btn-retry{margin-top:24px;padding:14px 40px;font-size:1.1rem;border:none;border-radius:12px;background:linear-gradient(135deg,#7C3AED,#4FACFE);color:#fff;cursor:pointer;font-weight:700;transition:transform .2s}
 .btn-retry:hover{transform:translateY(-2px)}
-/* particles */
+/* PARTICLES */
 .particle{position:fixed;pointer-events:none;font-size:1.5rem;animation:floatUp 2s ease-out forwards;z-index:999}
 @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-150px) scale(0.5)}}
 </style>
 </head>
 <body>
 
-<!-- ===== START SCREEN ===== -->
+<!-- ===== START ===== -->
 <div id="screen-start" class="screen active">
   <span class="astro-icon">🎬</span>
   <h1>GIF創作小達人</h1>
@@ -105,7 +118,7 @@ h1{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF
   </div>
 </div>
 
-<!-- ===== QUIZ SCREEN ===== -->
+<!-- ===== QUIZ ===== -->
 <div id="screen-quiz" class="screen">
   <div class="quiz-header">
     <span class="quiz-num" id="quiz-num">第 1 / 10 題</span>
@@ -117,7 +130,7 @@ h1{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF
   </div>
 </div>
 
-<!-- ===== RESULT SCREEN ===== -->
+<!-- ===== RESULT ===== -->
 <div id="screen-result" class="screen">
   <div class="result-card">
     <span class="result-emoji" id="result-emoji">🏆</span>
@@ -126,11 +139,12 @@ h1{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF
     <div class="score-label">答對率</div>
     <div class="score-big" id="score-big">80%</div>
     <div class="score-detail" id="score-detail">8 / 10 題答對</div>
+    <div class="hint-used" id="hint-used"></div>
     <div id="tier-badge" class="tier-badge tier-gold">🥇 金獎</div>
-    <div class="cert-wrapper" id="cert-wrapper">
+    <div class="cert-wrapper">
       <span class="cert-stars" id="cert-stars">⭐⭐⭐</span>
       <span class="cert-crown" id="cert-crown">👑</span>
-      <div class="cert-title" id="cert-title">榮譽證書</div>
+      <div class="cert-title">榮譽證書</div>
       <div class="cert-subtitle">CERTIFICATE OF ACHIEVEMENT</div>
       <div style="text-align:center">
         <div style="font-size:.9rem;color:#888;margin-bottom:4px">授予</div>
@@ -150,134 +164,114 @@ h1{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF
 const questions = [
   // === 資訊素養 (5題) ===
   {
-    category: 'info',
-    tag: '📋 資訊素養',
-    q: '以下哪個是尊重他人著作權的正確做法？',
-    gif: null,
-    gifAlt: '版權標誌',
+    category: 'info', tag: '📋 資訊素養',
+    q: '小明在網上看到一個很有趣的GIF動畫，以下哪個做法是正確並負責任的？',
+    hint: '💡 想想：網上看到別人的作品，應該怎樣做才算是尊重創作者？',
     choices: [
-      { text: '✅ 下載別人的GIF並宣稱是自己做的', correct: false },
-      { text: '✅ 在未授權的情況下把別人的影片做成GIF', correct: false },
-      { text: '✅ 使用設有CC共享協議或免費素材創作GIF', correct: true },
-      { text: '✅ 直接下載別人的GIF並放在自己的網站上', correct: false }
+      { text: 'A. 直接複製並分享到自己的社交媒體，說是自己做的', correct: false },
+      { text: 'B. 標明原作者及出處，分享正版連結或使用CC共享協議的素材', correct: true },
+      { text: 'C. 把別人的帳號密碼盜用來下載高清版本', correct: false },
+      { text: 'D. 在未經授權的情況下把影片片段做成GIF並公開散佈', correct: false }
     ]
   },
   {
-    category: 'info',
-    tag: '📋 資訊素養',
-    q: '在網上看到有趣的GIF，可以怎樣做？',
-    gif: null,
-    gifAlt: '分享符號',
+    category: 'info', tag: '📋 資訊素養',
+    q: '以下哪種GIF動畫在網上分享時需要特別小心，甚至不應傳播？',
+    hint: '💡 有些內容即使在網上看到，也不應該轉發給別人，請聯想一下哪些內容可能會傷害他人或違法。',
     choices: [
-      { text: '✅ 隨意轉發，不需要理會來源', correct: false },
-      { text: '✅ 標明出處，讚好或分享正版連結', correct: true },
-      { text: '✅ 把別人的帳號密碼盜用來下載', correct: false },
-      { text: '✅ 直接複製到自己的網站聲稱原創', correct: false }
+      { text: 'A. 卡通人物跳舞的可愛GIF', correct: false },
+      { text: 'B. 包含暴力、恐嚇、歧視或侵犯私隱內容的GIF', correct: true },
+      { text: 'C. 風景延時攝影製成的GIF', correct: false },
+      { text: 'D. 動物趣怪表情的GIF', correct: false }
     ]
   },
   {
-    category: 'info',
-    tag: '📋 資訊素養',
-    q: '以下哪種GIF千萬不要在網上傳播？',
-    gif: null,
-    gifAlt: '警告標誌',
+    category: 'info', tag: '📋 資訊素養',
+    q: '「 Creative Commons（CC）」許可證的作用是什麼？',
+    hint: '💡 有些創作者會用一種特別的方式讓別人可以合法地使用他們的作品，想一想是什麼方式？',
     choices: [
-      { text: '✅ 搞笑動物GIF', correct: false },
-      { text: '✅ 包含暴力、恐嚇或歧視內容的GIF', correct: true },
-      { text: '✅ 卡通人物跳舞GIF', correct: false },
-      { text: '✅ 風景風景GIF', correct: false }
+      { text: 'A. 讓任何人都可以任意盜用別人的作品', correct: false },
+      { text: 'B. 創作者表明在某些條件下，別人可以合法使用或分享他們的作品', correct: true },
+      { text: 'C. 一種電腦病毒的名稱', correct: false },
+      { text: 'D. 只有付費才能使用的影片格式', correct: false }
     ]
   },
   {
-    category: 'info',
-    tag: '📋 資訊素養',
-    q: '在網上儲存或分享個人資料（如地址、電話）時應該？',
-    gif: null,
-    gifAlt: '私隱保護',
+    category: 'info', tag: '📋 資訊素養',
+    q: '在網上聊天或分享資訊時，以下哪個關於保護個人私隱的做法是正確的？',
+    hint: '💡 想想看，什麼是「個人資料」？在網上隨意公開會有什麼風險？',
     choices: [
-      { text: '✅ 任意分享，方便聯絡', correct: false },
-      { text: '✅ 小心保護，確認對象可信才分享', correct: true },
-      { text: '✅ 在公開聊天室到處張貼', correct: false },
-      { text: '✅ 把身份證拍下來分享', correct: false }
+      { text: 'A. 把自己的身份證、地址電話隨意在公開聊天室張貼，方便聯絡', correct: false },
+      { text: 'B. 只在確認對象可信及必要時，才分享有限的個人資料', correct: true },
+      { text: 'C. 別人要就給，網上什麼都可以分享', correct: false },
+      { text: 'D. 把家人的電話和銀行資料都分享到朋友圈', correct: false }
     ]
   },
   {
-    category: 'info',
-    tag: '📋 資訊素養',
-    q: '「資訊素養」是指什麼能力？',
-    gif: null,
-    gifAlt: '學習符號',
+    category: 'info', tag: '📋 資訊素養',
+    q: '「資訊素養」其中一個重要元素是什麼？',
+    hint: '💡 面對網上大量的資訊，我們應該具備什麼能力去應對？',
     choices: [
-      { text: '✅ 只懂得上網看影片的能力', correct: false },
-      { text: '✅ 懂得分辨真假資訊，並負責任地使用及分享資訊', correct: true },
-      { text: '✅ 只在網上下載東西的能力', correct: false },
-      { text: '✅ 不用學習，網上什麼都有', correct: false }
+      { text: 'A. 懂得在網上下載所有類型的檔案，不需要理會內容真假', correct: false },
+      { text: 'B. 能夠分辨真假資訊，並對自己的網上行為負責', correct: true },
+      { text: 'C. 只學習怎樣用手機拍片就可以了', correct: false },
+      { text: 'D. 所有在網上看到的資料都可以直接相信', correct: false }
     ]
   },
   // === GIF製作 (5題) ===
   {
-    category: 'make',
-    tag: '🛠️ GIF製作',
-    q: 'GIF的全名是什麼？',
-    gif: null,
-    gifAlt: 'GIF標誌',
+    category: 'make', tag: '🛠️ GIF製作',
+    q: 'GIF是一種什麼格式的檔案？它的全名是「Graphics Interchange Format」，意思是什麼？',
+    hint: '💡 GIF這個名字裡「Format」是格式的意思，「Interchange」是交換，那「Graphics」是指什麼？',
     choices: [
-      { text: '✅ Graphics Interchange Format（圖形交換格式）', correct: true },
-      { text: '✅ Game Interactive File（遊戲互動檔案）', correct: false },
-      { text: '✅ GIF Image Transfer（GIF圖像傳輸）', correct: false },
-      { text: '✅ Global Internet File（全球互聯網檔案）', correct: false }
+      { text: 'A. 一種可以用來製作網頁遊戲的程式語言', correct: false },
+      { text: 'B. 一種專門用於儲存和交換圖形的檔案格式', correct: true },
+      { text: 'C. 一種只有聲音沒有影像的音頻格式', correct: false },
+      { text: 'D. 一種需要互聯網才能開啟的專用格式', correct: false }
     ]
   },
   {
-    category: 'make',
-    tag: '🛠️ GIF製作',
-    q: 'GIF和普通靜態圖片（如JPG、PNG）最大的分别是？',
-    gif: null,
-    gifAlt: '比較示意',
+    category: 'make', tag: '🛠️ GIF製作',
+    q: 'GIF和JPG、PNG等靜態圖片格式相比，最大的特點是什麼？',
+    hint: '💡 GIF和普通圖片最大分別是它可以「動」，它是怎樣做到動態效果的呢？',
     choices: [
-      { text: '✅ GIF一定是靜態的，JPG才是動態的', correct: false },
-      { text: '✅ GIF可以包含多幅影像，連續播放形成動畫', correct: true },
-      { text: '✅ GIF只可以用於照片，JPG可以用於圖案', correct: false },
-      { text: '✅ 兩者完全沒有分別，只是副檔名不同', correct: false }
+      { text: 'A. GIF只能儲存黑白色的圖案，JPG和PNG可以儲存彩色', correct: false },
+      { text: 'B. GIF只能儲存很小的圖示（icon），不能儲存照片', correct: false },
+      { text: 'C. GIF可以包含多個影格（Frame），按序播放時就形成動畫效果', correct: true },
+      { text: 'D. GIF是一種需要付費才能使用的商業格式', correct: false }
     ]
   },
   {
-    category: 'make',
-    tag: '🛠️ GIF製作',
-    q: '以下哪個工具可以製作GIF？',
-    gif: null,
-    gifAlt: '工具圖示',
+    category: 'make', tag: '🛠️ GIF製作',
+    q: '以下哪個不是製作GIF動畫時需要注意的原則？',
+    hint: '💡 想想看，GIF檔案如果太大會有什麼問題？製作時應該注意什麼？',
     choices: [
-      { text: '✅ EZGIF.com / GIPHY / Canva 在線工具', correct: true },
-      { text: '✅ 只能在Photoshop完成，其他軟件不行', correct: false },
-      { text: '✅ 需要編寫程式碼才能製作GIF', correct: false },
-      { text: '✅ GIF只能用手機拍攝，不能製作', correct: false }
+      { text: 'A. 影格（Frame）越多、尺寸越大，檔案就越大，可能影響載入速度', correct: false },
+      { text: 'B. GIF的顏色數目最多可達256色，比JPG的照片顏色少很多', correct: false },
+      { text: 'C. 影格越多、尺寸越大，畫質就一定會更好，沒有任何缺點', correct: true },
+      { text: 'D. 在網頁中使用過大的GIF會拖慢整個網頁的載入', correct: false }
     ]
   },
   {
-    category: 'make',
-    tag: '🛠️ GIF製作',
-    q: 'GIF的檔案一般比短片（MP4）小，是因為：',
-    gif: null,
-    gifAlt: '檔案大小',
+    category: 'make', tag: '🛠️ GIF製作',
+    q: 'GIF動畫的檔案大小一般比同等長度的MP4影片小很多，主要原因是什麼？',
+    hint: '💡 想想GIF和MP4在處理影像和聲音方面的主要分別。',
     choices: [
-      { text: '✅ GIF沒有聲音，只包含圖像而且用無失真壓縮', correct: true },
-      { text: '✅ GIF的畫質比MP4高，所以檔案更小', correct: false },
-      { text: '✅ GIF只能有黑白色，所以檔案小', correct: false },
-      { text: '✅ GIF只能有2種顏色，檔案自然小', correct: false }
+      { text: 'A. 因為GIF使用了失真壓縮，把很多資料拋棄了', correct: false },
+      { text: 'B. 因為GIF沒有聲音，只包含影像而且使用無失真壓縮，解析度通常也較低', correct: true },
+      { text: 'C. 因為GIF只能儲存2種顏色，技術太落後所以檔案小', correct: false },
+      { text: 'D. 因為GIF只能在中國的網站使用，外國的MP4都很大', correct: false }
     ]
   },
   {
-    category: 'make',
-    tag: '🛠️ GIF製作',
-    q: '製作GIF時，若影格（Frame）太多或尺寸太大，會導致：',
-    gif: null,
-    gifAlt: '檔案大小警告',
+    category: 'make', tag: '🛠️ GIF製作',
+    q: '同學想用網站（如EZGIF或GIPHY）製作GIF，以下哪個描述是正確的？',
+    hint: '💡 想想看，用這些網站工具製作GIF，通常需要哪些素材和步驟？',
     choices: [
-      { text: '✅ 檔案變大，載入緩慢甚至無法顯示', correct: true },
-      { text: '✅ 畫質會更好，顏色更漂亮', correct: false },
-      { text: '✅ GIF會自動壓縮成很小的檔案', correct: false },
-      { text: '✅ 不會有任何影響', correct: false }
+      { text: 'A. 只能用手機拍攝後直接上傳，沒有其他方式可以製作', correct: false },
+      { text: 'B. 只能使用收費軟件，在線工具完全無法製作GIF', correct: false },
+      { text: 'C. 可以上傳圖片或影片片段，設定影格速度和尺寸，即可生成GIF', correct: true },
+      { text: 'D. 必須學會寫電腦程式碼才能使用這些工具', correct: false }
     ]
   }
 ];
@@ -286,12 +280,14 @@ let currentQ = 0;
 let score = 0;
 let playerName = '';
 let answered = false;
+let hintUsed = 0;
+let hintShownForQ = false;
 
 function startQuiz() {
   const name = document.getElementById('player-name').value.trim();
   if (!name) { alert('請先輸入名字！'); return; }
   playerName = name;
-  currentQ = 0; score = 0; answered = false;
+  currentQ = 0; score = 0; answered = false; hintUsed = 0; hintShownForQ = false;
   showScreen('screen-quiz');
   renderQuestion();
 }
@@ -303,32 +299,44 @@ function showScreen(id) {
 
 function renderQuestion() {
   answered = false;
+  hintShownForQ = false;
   const q = questions[currentQ];
   document.getElementById('quiz-num').textContent = `第 ${currentQ+1} / ${questions.length} 題`;
   document.getElementById('quiz-score').textContent = `✅ ${score}分`;
   document.getElementById('progress-fill').style.width = `${(currentQ / questions.length) * 100}%`;
 
   const area = document.getElementById('question-area');
-  let html = `<span class="question-tag ${q.category==='info'?'tag-info':'tag-make'}">${q.tag}</span>`;
+  const emoji = q.category === 'info' ? '📋' : '🛠️';
+  const tagClass = q.category === 'info' ? 'tag-info' : 'tag-make';
+  const gifEmoji = q.category === 'info' ? '🔒' : '🎞️';
+
+  let html = `<span class="question-tag ${tagClass}">${q.tag}</span>`;
   html += `<div class="question-text">${q.q}</div>`;
-  html += `<div class="gif-area">`;
-  if (q.gif) {
-    html += `<img src="${q.gif}" alt="${q.gifAlt}">`;
-  } else {
-    html += `<div class="gif-placeholder"><span>🎞️</span>示意圖</div>`;
-  }
-  html += `</div>`;
+  html += `<div class="gif-area"><div class="gif-placeholder"><span>${gifEmoji}</span>示意圖</div></div>`;
+  html += `<div class="hint-btn-area">
+    <button class="btn-hint" id="btn-hint" onclick="showHint()">
+      💡 提示
+    </button>
+    <div class="hint-box hidden" id="hint-box">${q.hint}</div>
+  </div>`;
   html += `<div class="choices">`;
   q.choices.forEach((c, i) => {
-    const letters = ['A','B','C','D'];
     html += `<button class="choice-btn" onclick="selectAnswer(${i})">
-      <span class="choice-letter">${letters[i]}</span>${c.text.replace(/^[✅❌]\s*/,'')}
+      <span class="choice-letter">${String.fromCharCode(65+i)}</span>${c.text}
     </button>`;
   });
   html += `</div>`;
-  html += `<div id="feedback" style="display:none"></div>`;
-  html += `<button class="btn-next" id="btn-next" style="display:none" onclick="nextQuestion()">下一題 →</button>`;
+  html += `<div id="feedback" class="feedback-msg hidden"></div>`;
+  html += `<button class="btn-next hidden" id="btn-next" onclick="nextQuestion()">下一題 →</button>`;
   area.innerHTML = html;
+}
+
+function showHint() {
+  if (hintShownForQ) return;
+  hintShownForQ = true;
+  hintUsed++;
+  document.getElementById('hint-box').classList.remove('hidden');
+  document.getElementById('btn-hint').disabled = true;
 }
 
 function selectAnswer(idx) {
@@ -349,15 +357,14 @@ function selectAnswer(idx) {
     spawnParticles('#6ee7b7');
   } else {
     btns[idx].classList.add('wrong');
-    btns[q.choices.findIndex(c=>c.correct)].classList.add('correct');
+    btns[q.choices.findIndex(c => c.correct)].classList.add('correct');
     feedback.className = 'feedback-msg feedback-wrong';
     feedback.textContent = '❌ 答錯了，下次再加油！';
+    spawnParticles('#ef4444');
   }
-  feedback.style.display = 'block';
-  btnNext.style.display = 'block';
+  feedback.classList.remove('hidden');
+  btnNext.classList.remove('hidden');
   if (currentQ === questions.length - 1) btnNext.textContent = '📜 查看結果';
-  // Auto-advance after 1.5s
-  setTimeout(() => nextQuestion(), 1500);
 }
 
 function nextQuestion() {
@@ -388,12 +395,13 @@ function showResult() {
   document.getElementById('result-name').textContent = playerName;
   document.getElementById('score-big').textContent = pct + '%';
   document.getElementById('score-detail').textContent = `${score} / ${questions.length} 題答對`;
+  document.getElementById('hint-used').textContent = hintUsed > 0 ? `使用了 ${hintUsed} 次提示` : '💡 沒有使用提示，讚！';
   const badge = document.getElementById('tier-badge');
   badge.className = `tier-badge ${tierClass}`;
   badge.textContent = tierText;
 
-  document.getElementById('cert-student').textContent = playerName;
   document.getElementById('cert-stars').textContent = '⭐'.repeat(starNum);
+  document.getElementById('cert-student').textContent = playerName;
   document.getElementById('cert-tier-display').textContent = tierText;
   document.getElementById('cert-tier-display').className = `cert-tier-display tier-${tier}-text`;
 
