@@ -356,6 +356,8 @@ function selectAnswer(idx) {
   feedback.style.display = 'block';
   btnNext.style.display = 'block';
   if (currentQ === questions.length - 1) btnNext.textContent = '📜 查看結果';
+  // Auto-advance after 1.5s
+  setTimeout(() => nextQuestion(), 1500);
 }
 
 function nextQuestion() {
